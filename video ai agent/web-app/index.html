@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowMotion AI — Cinematic Video Agent</title>
+    <meta name="description" content="Upload screenshots, chat with AI, create world-class SaaS explainer videos">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Animated Background -->
+        <div class="bg-gradient"></div>
+        <div class="bg-grid"></div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                </div>
+                <span class="logo-text">FlowMotion AI</span>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-ghost" id="settingsBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Chat Container -->
+            <div class="chat-container">
+                <!-- Messages -->
+                <div class="messages" id="messages">
+                    <!-- Welcome Message -->
+                    <div class="message ai">
+                        <div class="message-avatar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-name">FlowMotion Agent</span>
+                                <span class="message-badge">AI Director</span>
+                            </div>
+                            <div class="message-text">
+                                <p>Hey! I'm your cinematic video agent. 🎬</p>
+                                <p>Upload 1-10 screenshots of your SaaS product, and I'll analyze them to create a
+                                    world-class explainer video.</p>
+                                <p>Just drag & drop your screenshots below, or tell me what kind of video you're looking
+                                    for!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Zone -->
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-content">
+                        <div class="upload-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                        </div>
+                        <p class="upload-title">Drop screenshots here</p>
+                        <p class="upload-subtitle">or click to browse • 1-10 images • PNG, JPG, WebP</p>
+                    </div>
+                    <input type="file" id="fileInput" multiple accept="image/*" hidden>
+                </div>
+
+                <!-- Screenshot Preview -->
+                <div class="screenshots-preview" id="screenshotsPreview">
+                    <!-- Screenshots will be added here dynamically -->
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-area">
+                    <div class="input-container">
+                        <textarea id="chatInput"
+                            placeholder="Describe your video... (e.g., 'Make it feel like a Notion ad' or 'Focus on the analytics dashboard')"
+                            rows="1"></textarea>
+                        <div class="input-actions">
+                            <button class="btn btn-icon" id="attachBtn" title="Add screenshots">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                    <polyline points="21 15 16 10 5 21"></polyline>
+                                </svg>
+                            </button>
+                            <button class="btn btn-primary" id="sendBtn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                                <span>Generate</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Panel - CINEMATIC VIDEO PLAYER -->
+            <div class="preview-panel" id="previewPanel">
+                <!-- Video Stage - Takes most of space -->
+                <div class="video-stage-wrapper">
+                    <div class="video-canvas" id="videoCanvas">
+                        <div class="video-placeholder">
+                            <div class="placeholder-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                            </div>
+                            <p>Your cinematic video will appear here</p>
+                            <span class="placeholder-hint">Upload screenshots and click Generate</span>
+                        </div>
+                        <!-- Cinematic overlays will be added by JS -->
+                    </div>
+                </div>
+
+                <!-- Bottom Controls Bar -->
+                <div class="controls-bar">
+                    <div class="controls-left">
+                        <div class="control-group">
+                            <label>Aspect</label>
+                            <select id="aspectRatio" class="select-control">
+                                <option value="16:9">16:9</option>
+                                <option value="9:16">9:16</option>
+                                <option value="1:1">1:1</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Duration</label>
+                            <select id="duration" class="select-control">
+                                <option value="10">10s</option>
+                                <option value="15" selected>15s</option>
+                                <option value="20">20s</option>
+                                <option value="30">30s</option>
+                                <option value="45">45s</option>
+                                <option value="60">60s</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Typography</label>
+                            <select id="typography" class="select-control">
+                                <option value="inter">Inter</option>
+                                <option value="outfit">Outfit</option>
+                                <option value="poppins">Poppins</option>
+                                <option value="space-grotesk">Space Grotesk</option>
+                                <option value="dm-sans">DM Sans</option>
+                                <option value="playfair">Playfair</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="controls-center">
+                        <!-- Cursor Style Selector -->
+                        <div class="control-group cursor-group">
+                            <label>Cursor</label>
+                            <div class="cursor-options" id="cursorOptions">
+                                <button class="cursor-option active" data-cursor="default" title="Default">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87c.48 0 .72-.58.38-.92L6.35 2.78a.5.5 0 0 0-.85.43z" />
+                                    </svg>
+                                </button>
+                                <button class="cursor-option" data-cursor="circle" title="Circle">
+                                    <div class="cursor-circle"></div>
+                                </button>
+                                <button class="cursor-option" data-cursor="dot" title="Dot">
+                                    <div class="cursor-dot"></div>
+                                </button>
+                                <button class="cursor-option" data-cursor="ring" title="Ring">
+                                    <div class="cursor-ring"></div>
+                                </button>
+                                <button class="cursor-option" data-cursor="glow" title="Glow">
+                                    <div class="cursor-glow"></div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Theme Selector -->
+                        <div class="control-group theme-group">
+                            <label>Theme</label>
+                            <div class="theme-options" id="themeOptions">
+                                <button class="theme-option active" data-theme="midnight" title="Midnight">
+                                    <span class="theme-swatch"
+                                        style="background: linear-gradient(135deg, #6366f1, #1a1a2e)"></span>
+                                </button>
+                                <button class="theme-option" data-theme="frost" title="Frost">
+                                    <span class="theme-swatch"
+                                        style="background: linear-gradient(135deg, #3b82f6, #f8fafc)"></span>
+                                </button>
+                                <button class="theme-option" data-theme="ember" title="Ember">
+                                    <span class="theme-swatch"
+                                        style="background: linear-gradient(135deg, #f97316, #18181b)"></span>
+                                </button>
+                                <button class="theme-option" data-theme="linear" title="Linear">
+                                    <span class="theme-swatch"
+                                        style="background: linear-gradient(135deg, #5e6ad2, #0d0d12)"></span>
+                                </button>
+                                <button class="theme-option" data-theme="vercel" title="Vercel">
+                                    <span class="theme-swatch"
+                                        style="background: linear-gradient(135deg, #fff, #000)"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="controls-right">
+                        <button class="btn btn-export" id="exportBtn" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>Export</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="btn btn-icon modal-close" id="closeSettings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label>OpenRouter API Key</label>
+                    <input type="password" id="apiKeyInput" placeholder="sk-or-v1-..." class="input-control">
+                    <p class="setting-hint">Used to call Gemini 3 Pro for video planning</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text" id="loadingText">Analyzing screenshots...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
